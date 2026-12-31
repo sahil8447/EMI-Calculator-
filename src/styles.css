@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fc;color:#172443;font:16px Arial,sans-serif}
+main{max-width:1000px;margin:clamp(40px,10vh,120px) auto;padding:0 22px}
+header{text-align:center;margin-bottom:38px}
+h1{font-size:clamp(34px,5vw,48px);letter-spacing:-1.8px;margin:0 0 12px}
+p{color:#62708a;line-height:1.5;margin:0}
+article{display:grid;grid-template-columns:1.15fr 1fr;background:white;padding:14px;border-radius:26px;box-shadow:0 14px 50px #1e386511;border:1px solid #e5eaf5}
+form,section{padding:36px;min-width:0}
+.row,label,section div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2{font-size:21px;margin:0;letter-spacing:-.5px}
+button{border:0;background:none;color:#4259d9;font:bold 14px Arial;cursor:pointer;padding:6px}
+label{margin:30px 0 17px;font-weight:600;font-size:15px}
+span{display:flex;align-items:center;background:#eff2ff;color:#384ec8;padding:11px;border-radius:9px;gap:6px}
+input[type=number]{width:98px;appearance:textfield;text-align:right;color:inherit;font:bold 17px Arial;background:transparent;border:none;padding:0}
+input::-webkit-inner-spin-button{appearance:none}
+input[type=range]{width:100%;margin:0;accent-color:#495fe1;cursor:pointer}
+section{background:#192956;color:white;border-radius:18px;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
+section p,section div{color:#cbd4ef}
+output{font-size:clamp(32px,4vw,48px);font-weight:bold;letter-spacing:-1px;margin:10px 0 36px}
+aside{height:12px;border-radius:8px;background:linear-gradient(to right,#78e4cb var(--share),#9594ff var(--share));margin-bottom:18px}
+section div{padding:11px 0;font-size:15px}
+b{color:white;margin-left:auto;text-align:right}
+.dot:before{content:"";width:10px;height:10px;background:#78e4cb;border-radius:50%}
+.dot+ .dot:before{background:#9594ff}
+.total{border-top:1px solid #ffffff35;margin-top:15px;padding-top:24px;font-size:17px;color:white}
+small{display:block;text-align:center;color:#687590;margin-top:24px;line-height:1.6}
+@media(max-width:760px){article{grid-template-columns:1fr}form,section{padding:24px 16px}main{max-width:530px;padding:0 10px}label{margin-top:20px}span{padding:9px}input[type=number]{width:80px;font-size:15px}}

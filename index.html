@@ -1,107 +1,12 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EMI Calculator</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f5f7fc;color:#172443;font:16px Arial,sans-serif}
-main{max-width:1000px;margin:clamp(40px,10vh,120px) auto;padding:0 22px}
-header{text-align:center;margin-bottom:38px}
-h1{font-size:clamp(34px,5vw,48px);letter-spacing:-1.8px;margin:0 0 12px}
-p{color:#62708a;line-height:1.5;margin:0}
-article{display:grid;grid-template-columns:1.15fr 1fr;background:white;padding:14px;border-radius:26px;box-shadow:0 14px 50px #1e386511;border:1px solid #e5eaf5}
-form,section{padding:36px;min-width:0}
-.row,label,section div{display:flex;align-items:center;justify-content:space-between;gap:8px}
-h2{font-size:21px;margin:0;letter-spacing:-.5px}
-button{border:0;background:none;color:#4259d9;font:bold 14px Arial;cursor:pointer;padding:6px}
-label{margin:30px 0 17px;font-weight:600;font-size:15px}
-span{display:flex;align-items:center;background:#eff2ff;color:#384ec8;padding:11px;border-radius:9px;gap:6px}
-input[type=number]{width:98px;appearance:textfield;text-align:right;color:inherit;font:bold 17px Arial;background:transparent;border:none;padding:0}
-input::-webkit-inner-spin-button{appearance:none}
-input[type=range]{width:100%;margin:0;accent-color:#495fe1;cursor:pointer}
-section{background:#192956;color:white;border-radius:18px;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
-section p,section div{color:#cbd4ef}
-output{font-size:clamp(32px,4vw,48px);font-weight:bold;letter-spacing:-1px;margin:10px 0 36px}
-aside{height:12px;border-radius:8px;background:linear-gradient(to right,#78e4cb var(--share),#9594ff var(--share));margin-bottom:18px}
-section div{padding:11px 0;font-size:15px}
-b{color:white;margin-left:auto;text-align:right}
-.dot:before{content:"";width:10px;height:10px;background:#78e4cb;border-radius:50%}
-.dot+ .dot:before{background:#9594ff}
-.total{border-top:1px solid #ffffff35;margin-top:15px;padding-top:24px;font-size:17px;color:white}
-small{display:block;text-align:center;color:#687590;margin-top:24px;line-height:1.6}
-@media(max-width:760px){article{grid-template-columns:1fr}form,section{padding:24px 16px}main{max-width:530px;padding:0 10px}label{margin-top:20px}span{padding:9px}input[type=number]{width:80px;font-size:15px}}
-</style>
-<main>
-<header>
-<h1>EMI Calculator</h1>
-<p>Estimate your monthly payment and total loan cost.</p>
-</header>
-<article>
-<form>
-<div class="row"><h2>Loan details</h2><button type="reset">↺ Reset</button></div>
-<label>Loan amount <span>₹ <input type="number" min="1" max="5000000" value="1000000" required></span></label>
-<input type="range" aria-label="Loan amount slider" min="1" max="5000000" step="1" value="1000000">
-<label>Annual interest rate <span><input type="number" min="0" max="30" step="any" value="8.5" required> %</span></label>
-<input type="range" aria-label="Annual rate slider" min="0" max="30" step=".1" value="8.5">
-<label>Loan tenure <span><input type="number" min="1" max="360" value="60" required> months</span></label>
-<input type="range" aria-label="Tenure slider" min="1" max="360" value="60">
-</form>
-<section>
-<p>Monthly EMI</p>
-<output></output>
-<aside aria-hidden="true"></aside>
-<div class="dot">Principal amount <b></b></div>
-<div class="dot">Total interest <b></b></div>
-<div class="total">Total payment <b></b></div>
-</section>
-</article>
-<small>Estimates assume a fixed interest rate and exclude fees. Amounts are rounded to the nearest rupee.</small>
-</main>
-<script>
-const form = document.querySelector('form');
-const fields = [...form.querySelectorAll('[type=number]')];
-const sliders = form.querySelectorAll('[type=range]');
-const emi = document.querySelector('output');
-const bar = document.querySelector('aside');
-const totals = document.querySelectorAll('b');
-const money = new Intl.NumberFormat('en-IN', {
-  style: 'currency', currency: 'INR', maximumFractionDigits: 0
-});
-
-function calculate() {
-  const invalid = fields.find(field => !field.validity.valid);
-  bar.hidden = Boolean(invalid);
-  if (invalid) {
-    emi.textContent = '—';
-    totals.forEach(item => item.textContent = '—');
-    invalid.reportValidity();
-    return;
-  }
-  const [amount, annualRate, months] = fields.map(field => field.valueAsNumber);
-  const rate = annualRate / 1200;
-  const monthly = rate === 0 ? amount / months :
-    amount * rate / -Math.expm1(-months * Math.log1p(rate));
-  const total = Math.max(amount, monthly * months);
-  emi.textContent = money.format(monthly);
-  bar.style.setProperty('--share', (100 * amount / total) + '%');
-  [amount, total - amount, total].forEach((value, i) => {
-    totals[i].textContent = money.format(value);
-  });
-}
-
-fields.forEach((field, i) => {
-  const slider = sliders[i];
-  field.oninput = () => {
-    slider.value = field.value;
-    calculate();
-  };
-  slider.oninput = () => {
-    field.value = Math.max(Number(field.min), slider.valueAsNumber);
-    calculate();
-  };
-});
-form.onreset = () => requestAnimationFrame(calculate);
-calculate();
-</script>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>EMI Calculator</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
